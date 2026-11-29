@@ -1,0 +1,62 @@
+/* RUNTUH — gaya toolbar, HUD, dan panggung. Semua warna datar pekat supaya
+   teks terbaca di screenshot kecil; tidak ada font atau gambar luar. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #141a24; color: #eef2f7;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+#app { display: flex; flex-direction: column; height: 100vh; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* --- bar atas: merek + HUD + aksi --- */
+#topbar { display: flex; align-items: center; gap: 10px; padding: 6px 10px; flex-wrap: wrap;
+  background: linear-gradient(180deg, #232c3d, #1a2130); border-bottom: 3px solid #f5a623; }
+.brand { flex: none; }
+.brand .logo { font-size: 24px; font-weight: 900; letter-spacing: 2px; color: #ffd23e;
+  text-shadow: 2px 2px 0 #7a4a00; }
+.brand .tag { display: block; font-size: 10px; letter-spacing: 3px; color: #9fb4d0; text-transform: uppercase; }
+.hud { display: flex; gap: 8px; flex: 1; justify-content: center; flex-wrap: wrap; }
+.hud-item { background: #0f141d; border: 1px solid #3a4a63; border-radius: 6px; padding: 5px 8px; font-size: 12px; color: #b9c8dc; }
+.hud-item b { color: #ffd23e; font-size: 14px; }
+.top-actions { display: flex; gap: 6px; flex: none; }
+.top-actions button { font-size: 13px; font-weight: 800; padding: 7px 10px; border-radius: 7px;
+  border: 2px solid #f5a623; background: #f5a623; color: #241a00; cursor: pointer; }
+.top-actions button:hover { background: #ffd23e; }
+#btn-build { background: #2e6da4; border-color: #2e6da4; color: #fff; }
+#btn-reset, #btn-sound { background: #33405a; border-color: #55688a; color: #eef2f7; }
+
+/* --- tengah: toolbar kiri + panggung --- */
+#middle { display: flex; flex: 1; min-height: 0; }
+#toolbar { width: 248px; flex: none; overflow-y: auto; background: #1c2331; border-right: 2px solid #33405a; padding: 10px; }
+#toolbar section { margin-bottom: 14px; }
+#toolbar h2 { margin: 0 0 6px; font-size: 12px; letter-spacing: 2px; color: #f5a623; }
+.btn-col { display: flex; flex-direction: column; gap: 5px; }
+.tool-btn { text-align: left; font-size: 13px; font-weight: 700; padding: 7px 10px; border-radius: 6px;
+  border: 1px solid #4a5a76; background: #2a3448; color: #eef2f7; cursor: pointer; }
+.tool-btn:hover { background: #38465f; }
+.tool-btn.active { background: #f5a623; border-color: #ffd23e; color: #241a00; }
+.tool-btn.danger { border-color: #a33; }
+.tool-btn.danger.active { background: #c0392b; border-color: #e74c3c; color: #fff; }
+.hint { font-size: 12px; line-height: 1.45; color: #aebdd2; margin: 6px 0 0; }
+.check { display: block; font-size: 12px; color: #c8d4e6; margin-top: 6px; cursor: pointer; }
+.slider { display: block; font-size: 12px; color: #c8d4e6; margin-top: 8px; }
+.slider input { width: 130px; vertical-align: middle; }
+.slider b { color: #ffd23e; }
+
+#stage { position: relative; flex: 1; min-width: 0; background: #0d1117; }
+#game { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+
+/* --- spanduk hasil misi + toast --- */
+#banner { position: absolute; left: 50%; top: 34%; transform: translate(-50%, -50%);
+  background: rgba(12, 18, 28, 0.93); border: 3px solid #ffd23e; border-radius: 12px;
+  padding: 22px 34px; text-align: center; min-width: 420px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+#banner h3 { margin: 0 0 6px; font-size: 34px; color: #ffd23e; letter-spacing: 1px; }
+#banner p { margin: 4px 0; font-size: 16px; color: #eef2f7; }
+#banner .stars { font-size: 30px; letter-spacing: 6px; color: #ffd23e; }
+#banner.fail { border-color: #e74c3c; }
+#banner.fail h3 { color: #ff7b6b; }
+#toast { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  background: rgba(12, 18, 28, 0.92); border: 1px solid #55688a; border-radius: 8px;
+  padding: 9px 16px; font-size: 14px; font-weight: 700; color: #ffd23e; white-space: nowrap; }
+.hidden { display: none !important; }
+
+#statusbar { display: flex; justify-content: space-between; gap: 12px; padding: 6px 14px;
+  background: #1a2130; border-top: 2px solid #33405a; font-size: 13px; color: #b9c8dc; }
