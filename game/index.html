@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUNTUH — Bangun, Uji, Runtuhkan</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="logo">RUNTUH</span><span class="tag">Bangun &middot; Uji &middot; Runtuhkan</span></div>
+    <div class="hud" id="hud">
+      <span class="hud-item">Skor <b id="hud-score">0</b></span>
+      <span class="hud-item">Anggaran <b id="hud-budget">Rp 1.000</b></span>
+      <span class="hud-item">Misi <b id="hud-mission">Sandbox Bebas</b></span>
+      <span class="hud-item">Waktu <b id="hud-time">--:--</b></span>
+    </div>
+    <div class="top-actions">
+      <button id="btn-play" title="Jalankan simulasi (Spasi)">▶ UJI</button>
+      <button id="btn-build" title="Kembali ke mode bangun (B)">✎ BANGUN</button>
+      <button id="btn-reset" title="Ulangi room (R)">↺ ULANG</button>
+      <button id="btn-sound" title="Suara hidup/mati (M)">♪ SUARA</button>
+    </div>
+  </header>
+  <div id="middle">
+    <aside id="toolbar">
+      <section>
+        <h2>ROOM</h2>
+        <div id="room-list" class="btn-col"></div>
+      </section>
+      <section>
+        <h2>MATERIAL</h2>
+        <div id="material-list" class="btn-col"></div>
+        <p class="hint" id="material-hint">Kayu: ringan, murah, lemah.</p>
+      </section>
+      <section>
+        <h2>ALAT BANGUN</h2>
+        <div class="btn-col">
+          <button data-build="beam" class="tool-btn active">▬ Balok / Batang</button>
+          <button data-build="box" class="tool-btn">▣ Kotak</button>
+          <button data-build="rope" class="tool-btn">∿ Tali</button>
+          <button data-build="wheel" class="tool-btn">◉ Roda</button>
+          <button data-build="balloon" class="tool-btn">○ Balon Angkat</button>
+          <button data-build="weight" class="tool-btn">⬢ Pemberat</button>
+          <button data-build="erase" class="tool-btn danger">✕ Hapus</button>
+        </div>
+        <label class="check"><input type="checkbox" id="chk-snap" checked> Snap grid 20px</label>
+        <label class="check"><input type="checkbox" id="chk-grid" checked> Tampilkan grid</label>
+      </section>
+      <section>
+        <h2>ALAT UJI</h2>
+        <div class="btn-col">
+          <button id="test-quake" class="tool-btn">≋ Gempa</button>
+          <button id="test-ball" class="tool-btn">● Bola Penghancur</button>
+          <button id="test-wind" class="tool-btn">➤ Angin Kencang</button>
+          <button id="test-truck" class="tool-btn">▭ Truk Beban</button>
+          <button id="test-bomb" class="tool-btn danger">✹ Bom</button>
+        </div>
+        <label class="slider">Kekuatan gempa <input type="range" id="quake-power" min="1" max="10" value="5"><b id="quake-val">5</b></label>
+      </section>
+      <section>
+        <h2>MISI</h2>
+        <div id="mission-list" class="btn-col"></div>
+        <p class="hint" id="mission-desc">Pilih misi, bangun, lalu tekan UJI.</p>
+      </section>
+      <section>
+        <h2>KONTROL</h2>
+        <p class="hint">Klik-seret: pasang batang.<br>Scroll: zoom &middot; Seret kanan: geser kamera<br>Ctrl+Z undo &middot; Ctrl+Y redo &middot; Spasi: uji/bangun</p>
+      </section>
+    </aside>
+    <main id="stage">
+      <canvas id="game" width="1280" height="720" aria-label="RUNTUH: sandbox fisika. Bangun struktur, uji dengan gempa, bola penghancur, angin, truk, dan bom."></canvas>
+      <div id="banner" class="hidden"></div>
+      <div id="toast" class="hidden"></div>
+    </main>
+  </div>
+  <footer id="statusbar">
+    <span id="status">Siap. Pilih material, lalu seret di kanvas untuk membangun.</span>
+    <span id="status-right">RUNTUH v1 &middot; mesin fisika sendiri &middot; tanpa library luar</span>
+  </footer>
+</div>
+<p id="status-sr" role="status" aria-live="polite" class="sr-only"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
